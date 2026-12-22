@@ -1,33 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const multer = require('multer');
 
 const Users = require('../queries/users');
 const { authenticateUser } = require('../queries/authentication')
+const { imageUpload, removeRejectedUpload } = require('../helpers/imageUpload');
 
-const storage = multer.diskStorage({
-  destination: (request, file, cb) => {
-    cb(null, './public/images/avatars') // UNEXPECTED BUG!! while '../public/images/avatars' looks like it's the correct route, for some reason it doesn't work
-  },
-  filename: (request, file, cb) => {
-    const fileName = Date.now() + "-" + file.originalname
-    cb(null, fileName)
-  }
-});
-
-const fileFilter = (request, file, cb) => {
-    if ((file.mimetype).slice(0, 6) === 'image/') {
-        
-        cb(null, true)
-    } else {
-        cb(null, false)
-    }
-}
-
-const upload = multer({ 
-        storage: storage,
-        fileFilter: fileFilter,
-    });
+const upload = imageUpload('avatars');
 
 const handleError = (response, err) => {
     console.log(err)
@@ -168,7 +146,7 @@ router.post('/signup', async (request, response) => {
 })
 
 
-router.put('/:userId', upload.single('avatar'), async (request, response) => {
+router.put('/:userId', removeRejectedUpload, upload.single('avatar'), async (request, response) => {
     const userId = request.params.userId;
     const { username, firstname, lastname, password, email} = request.body
 

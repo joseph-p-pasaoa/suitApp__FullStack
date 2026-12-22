@@ -44,7 +44,8 @@ app.use(function(err, req, res, next) {
   res.locals.error = req.app.get('env') === 'development' ? err : {};
 
   // render the error page
-  res.status(err.status || 500);
+  // a rejected upload (too large, too many files) is the sender's mistake, not a server failure
+  res.status(err.status || (err.name === 'MulterError' ? 400 : 500));
   res.send('error');
 });
 
