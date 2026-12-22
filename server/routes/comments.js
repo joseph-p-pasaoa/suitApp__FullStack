@@ -207,7 +207,6 @@ router.patch('/:commentId/delete', async (request, response) => {
     const validCommentId = isValidId(commentId);
     const validUserId = isValidId(userId);
 
-    console.log(password, validUserId, userId)
     if (!validCommentId) {
         response.status(404)
         response.json({
