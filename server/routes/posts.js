@@ -160,7 +160,7 @@ router.patch("/edit/:postId", async (req, res, next) => {
     const title = processInput(req, "title");
     const currUserId = processInput(req, "currUserId");
     const password = processInput(req, "password");
-    const authenticated = getAuth(currUserId, password);
+    const authenticated = await getAuth(currUserId, password);
     if (authenticated) {
       const response = await editPost({ id: postId, currUserId, title, caption, formattedHashtags });
       res.json({
@@ -182,7 +182,7 @@ router.patch("/delete/:postId", async (req, res, next) => {
       const postId = processInput(req, "postId");
       const currUserId = processInput(req, "currUserId");
       const password = processInput(req, "password");
-      const authenticated = getAuth(currUserId, password);
+      const authenticated = await getAuth(currUserId, password);
       if (authenticated) {
         const response = await deletePost(postId, currUserId);
         res.json({
