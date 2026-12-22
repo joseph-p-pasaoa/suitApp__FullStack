@@ -1,6 +1,6 @@
 import React from 'react';
 
-const img404 = require('../assets/images/404notfound.jpg');
+import img404 from '../assets/images/404notfound.jpg';
 
 
 export default function ErrorNotFound() {

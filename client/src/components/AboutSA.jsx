@@ -9,6 +9,11 @@ import React, { PureComponent } from 'react';
 
 import './AboutSA.css';
 
+import imgLogoSuperhero from '../assets/images/suitApp-Logo-Superhero.png';
+import imgLogoPrincess from '../assets/images/suitApp-Logo-Princess.png';
+import imgLogoSpace from '../assets/images/suitApp-Logo-Space.png';
+import imgLogoExplorer from '../assets/images/suitApp-Logo-Explorer.png';
+
 export default class AboutSA extends PureComponent {
   pw = sessionStorage.getItem('Suit_App_KS');
   uId = sessionStorage.getItem('Suit_App_UId');
@@ -17,16 +22,16 @@ export default class AboutSA extends PureComponent {
   }
 
   randomLogoLink() {
-    let url = '../assets/images/suitApp-Logo-Explorer.png';
+    let url = imgLogoExplorer;
     let random = Math.floor(Math.random() * 4);
     if (random === 0) {
-      url = require('../assets/images/suitApp-Logo-Superhero.png')
+      url = imgLogoSuperhero
     } else if (random === 1) {
-      url = require('../assets/images/suitApp-Logo-Princess.png')
+      url = imgLogoPrincess
     } else if (random === 2) {
-      url = require('../assets/images/suitApp-Logo-Space.png')
+      url = imgLogoSpace
     } else {
-      url = require('../assets/images/suitApp-Logo-Explorer.png')
+      url = imgLogoExplorer
     }
     return url
   }

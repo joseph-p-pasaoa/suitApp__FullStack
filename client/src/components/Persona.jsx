@@ -12,6 +12,7 @@ import './Persona.css';
 
 import PersonalPosts from './PersonalPosts'
 import Avatar from './Avatar'
+import imgAvatar from '../assets/images/avatars/2.png';
 
 
 import { toast } from 'react-toastify';
@@ -140,7 +141,6 @@ export default class Persona extends Component {
   // ################ RENDER ###########
   render() {
     const uId = sessionStorage.getItem('Suit_App_UId')
-    const imgAvatar = require('../assets/images/avatars/2.png')
 
     let followBtn = null
     if (!this.state.isUserFollowing) {

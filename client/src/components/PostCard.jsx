@@ -14,8 +14,8 @@ import './PostCard.css';
 
 import CommentCard from './CommentCard'
 
-const iconLike = require("../assets/images/reactions/like.svg");
-const iconComment = require("../assets/images/reactions/comment.svg");
+import iconLike from '../assets/images/reactions/like.svg';
+import iconComment from '../assets/images/reactions/comment.svg';
 
 const handleNetworkErrors = err => {
   if (err.response) {

@@ -12,10 +12,10 @@ import './TopBar.css';
 import UsernameSign from './UsernameSign';
 
 // import { ReactComponent as Logo } from '../assets/images/logo_200112.svg';
-const imgLogo1 = require('../assets/images/suitApp-Logo-Superhero.png');
-const imgLogo2 = require('../assets/images/suitApp-Logo-Space.png');
-const imgLogo3 = require('../assets/images/suitApp-Logo-Princess.png');
-const imgLogo4 = require('../assets/images/suitApp-Logo-Explorer.png');
+import imgLogo1 from '../assets/images/suitApp-Logo-Superhero.png';
+import imgLogo2 from '../assets/images/suitApp-Logo-Space.png';
+import imgLogo3 from '../assets/images/suitApp-Logo-Princess.png';
+import imgLogo4 from '../assets/images/suitApp-Logo-Explorer.png';
 
 class TopBar extends PureComponent {
   state = {
