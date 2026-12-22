@@ -11,14 +11,14 @@ const handleNetworkErrors = err => {
     if (err.response) {
         if (err.response.data.message) {
             toast.error(err.response.data.message, 
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         }
     } else if (err.message) {
         toast.error(err.message, 
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
     } else {
         toast.error('Sorry, an error occured, try again later', 
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
         console.log('Error', err);
     }
 }

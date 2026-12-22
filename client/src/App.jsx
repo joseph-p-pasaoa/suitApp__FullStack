@@ -5,7 +5,7 @@ GROUP 1: Amine Bensalem, Douglas MacKrell, Savita Madray, Joseph P. Pasaoa
 
 
 import React, { Component } from 'react';
-import { toast } from 'react-toastify';
+import { ToastContainer } from 'react-toastify';
     import 'react-toastify/dist/ReactToastify.css';
 
 import './reset.css'; // stays before App.css
@@ -16,8 +16,6 @@ import Routing from './components/Routing';
 import AboutSA from './components/AboutSA';
 
 import { ReactComponent as Logo } from './assets/images/logo_200112.svg';
-
-toast.configure();
 
 // const imgLogo = require('./assets/images/logo.png');
 
@@ -76,6 +74,7 @@ export default class App extends Component {
     return (
       <div className="App">
         {pageContent}
+        <ToastContainer />
       </div>
     );
   }

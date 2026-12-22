@@ -17,14 +17,14 @@ const handleNetworkErrors = err => {
     if (err.response) {
         if (err.response.data.message) {
             toast.error(err.response.data.message,
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         }
     } else if (err.message) {
         toast.error(err.message,
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
     } else {
         toast.error('Sorry, an error occurred, try again later',
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
         console.log('Error', err);
     }
 }
@@ -78,7 +78,7 @@ export default class Account extends React.PureComponent {
             }
         } else {
             toast.error('Login issue, please logout and login into your account again',
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         }
     }
 
@@ -147,14 +147,14 @@ export default class Account extends React.PureComponent {
                     waitingForData: false,
                 })
                 toast.success('Updated information successfully',
-                { position: toast.POSITION.BOTTOM_CENTER });
+                { position: 'bottom-center' });
             } catch (err) {
                 this.setState({ waitingForData: false })
                 handleNetworkErrors(err)
             }
         } else {
             toast.error('Missing information, All fields with * are required',
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         }
     }
 
@@ -181,11 +181,11 @@ export default class Account extends React.PureComponent {
                 if (data.status === 'success') {
                     sessionStorage.setItem('Suit_App_KS', newPassword);
                     toast.success('Password updated successfully ',
-                    { position: toast.POSITION.BOTTOM_CENTER });
+                    { position: 'bottom-center' });
 
                 } else {
                     toast.warn('Something went wrong!!',
-                    { position: toast.POSITION.TOP_CENTER });
+                    { position: 'top-center' });
                 }
             } catch (err) {
                 this.setState({ waitingForData: false })
@@ -193,7 +193,7 @@ export default class Account extends React.PureComponent {
             }
         } else {
             toast.error('Missing information, All fields are required OR new password confirmation does not match',
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         }
     }
 
@@ -210,18 +210,18 @@ export default class Account extends React.PureComponent {
         //         if (data.status === 'success') {
         //             sessionStorage.setItem('Suit_App_KS', newPassword);
         //             toast.success('Password updated successfully ',
-        //             { position: toast.POSITION.BOTTOM_CENTER });
+        //             { position: 'bottom-center' });
 
         //         } else {
         //             toast.warn('Something went wrong!!',
-        //             { position: toast.POSITION.TOP_CENTER });
+        //             { position: 'top-center' });
         //         }
         //     } catch (err) {
         //         handleNetworkErrors(err)
         //     }
         // } else {
         //     toast.error('Missing information, All fields are required OR new password confirmation does not match',
-        //         { position: toast.POSITION.TOP_CENTER });
+        //         { position: 'top-center' });
         // }
     }
 
@@ -278,7 +278,7 @@ export default class Account extends React.PureComponent {
             }
         } else {
             toast.error('Please enter your password to DELETE your account',
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         }
     }
 

@@ -13,18 +13,18 @@ const handleNetworkErrors = err => {
     if (err.response) {
         if (err.response.data.message) {
             toast.error(err.response.data.message,
-                { position: toast.POSITION.TOP_CENTER });
+                { position: 'top-center' });
         } else {
             toast.error(`${err.response.data}: ${err.response.status} - ${err.response.statusText}`,
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
             console.log('Error', err);
         }
     } else if (err.message) {
         toast.error(err.message,
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
     } else {
         toast.error('Sorry, an error occurred, try again later',
-            { position: toast.POSITION.TOP_CENTER });
+            { position: 'top-center' });
         console.log('Error', err);
     }
 }
@@ -97,7 +97,7 @@ export default class PersonalPosts extends React.Component {
             if (data.status === 'success') {
                 this.getUserPosts(this.state.userId)
                 toast.success('✓',
-                    { position: toast.POSITION.BOTTOM_CENTER });
+                    { position: 'bottom-center' });
             }
         } catch (err) {
             handleNetworkErrors(err)
