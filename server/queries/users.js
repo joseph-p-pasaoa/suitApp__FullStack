@@ -1,4 +1,5 @@
 const db = require('../db');
+const { hashPassword, verifyPassword } = require('../helpers/passwords');
 
 const formatStringInputs = (str) => {
     const arr = str.split(' ')
@@ -35,7 +36,8 @@ const createUser = async (user) => {
             ($1, $2, $3, $4, $5, $6) 
         RETURNING *
         `;
-      let newUser = await db.one(insertQuery, [username, firstname, lastname, password, email, normalizedUsername])
+      const hashedPassword = await hashPassword(password);
+      let newUser = await db.one(insertQuery, [username, firstname, lastname, hashedPassword, email, normalizedUsername])
       delete newUser.user_password
       return newUser;
     } catch (err) {
@@ -130,7 +132,7 @@ const updateUserPassword = async (userId, password) => {
         WHERE id = $2 
         RETURNING *
         `
-        const user = await db.one(updateQuery, [password, userId])
+        const user = await db.one(updateQuery, [await hashPassword(password), userId])
         delete user.user_password;
         return user;
     } catch (err) {
@@ -184,7 +186,7 @@ const logUser = async (email, password) => {
         Select * FROM users WHERE email = $1
         `
         const registeredUser = await db.one(requestQuery, email)
-        if (password === registeredUser.user_password) {
+        if (await verifyPassword(password, registeredUser.user_password)) {
             delete registeredUser.user_password
             return registeredUser
         }

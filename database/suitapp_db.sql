@@ -16,7 +16,7 @@ CREATE TABLE users
     lastname VARCHAR (20) NOT NULL,
     username VARCHAR (20),
     normalized_username VARCHAR (20) UNIQUE NOT NULL,
-    user_password VARCHAR (30) NOT NULL,
+    user_password TEXT NOT NULL,
     email VARCHAR (30) UNIQUE NOT NULL,
     avatar_url TEXT DEFAULT '',
     bio VARCHAR (500) DEFAULT '',
@@ -80,15 +80,15 @@ CREATE TABLE events
 INSERT INTO users
 (firstname, lastname, username, normalized_username, user_password, email, avatar_url, bio)
 VALUES
-('Abby', 'Star', 'Abby Dark Star', 'abbydarkstar', 'password123', 'abbydarkstar@gmail.com', 'http://localhost:3129/images/avatars/abby_avatar.jpg', 'New England bred, Southern raised, West Coast girl. Marketing| Content Creator | Cosplayer| Current: Unity |Former: Logitech G, Ubisoft'),
-('Nova', 'Kyra', 'Nova Kyra', 'novakyra', 'password123', 'novakyra@gmail.com', 'http://localhost:3129/images/avatars/nova_avatar.jpg', '20 something lover of cosplay, wine, bikinis and general nerdity.'),
-('Envy', 'Us', 'EnvyUs', 'envyus', 'password123', 'greenwith@gmail.com', 'http://localhost:3129/images/avatars/envy_avatar.jpg', 'Just a girl Lovecrafting their way to your heart'),
-('Spider', 'Monarch', 'Cursed Arachnid', 'cursedarachnid', 'password123', 'cursedarachnid@gmail.com', 'http://localhost:3129/images/avatars/cursed_avatar.jpg', '🕷spiders are beautiful🕷spider-man/fantastic four enthusiast🕷'),
-('MH', 'Cosplay & Design', 'MH Cosplay & Design', 'mhcosplaydesign', 'password123', 'mhcosplay@gmail.com', 'http://localhost:3129/images/avatars/mh_avatar.jpg', 'Professional Cosplayer who loves Cosplay Art, and I love to create anything art related. Enjoy scrolling through my cosplay page.'),
-('MegaSeneca', 'Cosplay', 'MegaSeneca Cosplay', 'megasenecacosplay', 'password123', 'megaseneca@gmail.com', 'http://localhost:3129/images/avatars/megaseneca_avatar.jpg', 'amateur cosplayer, artist, avid Megaman fan'),
-('Chris', 'Mason', 'Chris Mason', 'chrismason', 'password123', 'fit4life.com', 'http://localhost:3129/images/avatars/chris_avatar.jpg', 'Gym Addict, Mixed martial artist, Cosplayer and Traveller. My Cosplay page is King of The North Cosplays'),
-('Dan', 'Morash', 'DanMorashCosplay', 'danmorashcosplay', 'password123', 'dantheman@gmail.com', 'http://localhost:3129/images/avatars/leonardo_avatar.jpg', 'Cosplayer from Halifax - Obsessed with my cat and Funkos.'),
-('Empty', 'Newbie', 'mrNewPerson', 'mrnewperson', 'password123', 'mrempty@gmail.com', '', '');
+('Abby', 'Star', 'Abby Dark Star', 'abbydarkstar', '4bd250f7f753adf0e19b5717fd8b25cb:db9e687384b97a08a93de219d84670ce193d59bac361f77d37fdab47dd32ad9eb3845a63f41f0702fc5df8e122171ff8098090ffa74f5a2237ea165fec320a1c', 'abbydarkstar@gmail.com', 'http://localhost:3129/images/avatars/abby_avatar.jpg', 'New England bred, Southern raised, West Coast girl. Marketing| Content Creator | Cosplayer| Current: Unity |Former: Logitech G, Ubisoft'),
+('Nova', 'Kyra', 'Nova Kyra', 'novakyra', 'eb45dbd89b297043d5d740379eaa2d29:9429abe09910fdd88d1f737c52fdccb5e7c22a752ae9645484d92f2f127dacc07d0d6a0b6f7a78c9009fb295ca67604130f912ce29a2b68ad9cf866ddef76fbd', 'novakyra@gmail.com', 'http://localhost:3129/images/avatars/nova_avatar.jpg', '20 something lover of cosplay, wine, bikinis and general nerdity.'),
+('Envy', 'Us', 'EnvyUs', 'envyus', '97321d2b99e61ee0fa80ce78cd75607a:aa6fce50245afe0e5eca2197f5c8fe21167637a2cc0b42af26816781917b2f4a1bd8dab18df6340af3ca24811a2d92fad9a5f2c2b0aa462517faddafe5ea1411', 'greenwith@gmail.com', 'http://localhost:3129/images/avatars/envy_avatar.jpg', 'Just a girl Lovecrafting their way to your heart'),
+('Spider', 'Monarch', 'Cursed Arachnid', 'cursedarachnid', 'c329e85309bd3ec2d99648b95ed419ba:36604597b81d7894298349be54704240a186b28fb4e1ca291faa8aac30c4f134e6fd1923ec38ef3ae8bd74f7cd7e646f1293ae0ad2cc51e695f9ad988dcb3dd0', 'cursedarachnid@gmail.com', 'http://localhost:3129/images/avatars/cursed_avatar.jpg', '🕷spiders are beautiful🕷spider-man/fantastic four enthusiast🕷'),
+('MH', 'Cosplay & Design', 'MH Cosplay & Design', 'mhcosplaydesign', '06bc8f89193ff948ef8c69243eef4458:6f6239fc4ef72b046d1376c32e6f682509f5e8786a4a16f8bf439d2db21ce59e943e852ba7677f591d8dc984be5e72e58a3ab3ea5dd36f7aaaa7423c561212af', 'mhcosplay@gmail.com', 'http://localhost:3129/images/avatars/mh_avatar.jpg', 'Professional Cosplayer who loves Cosplay Art, and I love to create anything art related. Enjoy scrolling through my cosplay page.'),
+('MegaSeneca', 'Cosplay', 'MegaSeneca Cosplay', 'megasenecacosplay', '2fe04da299b13d931ba9a3ee290c9a3c:00842bd98fb8fb3e608c3647cbff74bc54f4c3377c1ac54b0578e3a10276015f73f4c9b81e0f17a3399e588bebf640652ce5ceaff57f91f80e82b9844304240a', 'megaseneca@gmail.com', 'http://localhost:3129/images/avatars/megaseneca_avatar.jpg', 'amateur cosplayer, artist, avid Megaman fan'),
+('Chris', 'Mason', 'Chris Mason', 'chrismason', '5424da2014c3fe6b572b4f3996d632ed:cd2541354b1c81756dbbe7b708163266f1ed62acaef460d0f6571849f2b581afac48dca14d54b7cb0d668068ddf364c6e37ae9081a06966160c2a9449d20933a', 'fit4life.com', 'http://localhost:3129/images/avatars/chris_avatar.jpg', 'Gym Addict, Mixed martial artist, Cosplayer and Traveller. My Cosplay page is King of The North Cosplays'),
+('Dan', 'Morash', 'DanMorashCosplay', 'danmorashcosplay', 'f9cb7f36e9687c57ff57fc5ba8dddd09:4b3d67fea6720d410300c2b2bd822f5373eb2eb9ed8d8b8392cf6db16bad34caadccb21f7b73ad7c94eb88db416c0da587d5e89ff663e1c4c3369315d6abf4d0', 'dantheman@gmail.com', 'http://localhost:3129/images/avatars/leonardo_avatar.jpg', 'Cosplayer from Halifax - Obsessed with my cat and Funkos.'),
+('Empty', 'Newbie', 'mrNewPerson', 'mrnewperson', '3501da7674c5bdfdf70b5d3263ee7f14:670c606ed6ab86199c10ec735245016dfa65d3267bc31960d402783cdd244d6db2684102dae8d94c4192cfc0804aabda774e3a8f004821ea28cfc688d2d99fd1', 'mrempty@gmail.com', '', '');
 
 INSERT INTO posts
 (title, image_url, caption, owner_id, hashtag_str, time_created)

@@ -1,4 +1,5 @@
 const db = require('../db');
+const { verifyPassword } = require('../helpers/passwords');
 
 const authenticateUser = async (userId, password) => {
     try {
@@ -6,10 +7,7 @@ const authenticateUser = async (userId, password) => {
         Select user_password FROM users WHERE id = $1
         `
         const targetUser = await db.one(requestQuery, userId)
-        if (password === targetUser.user_password) {
-            return true
-        }
-        return false
+        return await verifyPassword(password, targetUser.user_password)
     } catch (err) {
         throw err;
     }
