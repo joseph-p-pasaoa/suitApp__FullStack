@@ -22,10 +22,12 @@ app.set('port', port);
 var server = http.createServer(app);
 
 /**
- * Listen on provided port, on all network interfaces.
+ * Listen on localhost unless deployed: this demo's login is a password sent with each request,
+ * so keep local runs private.
  */
 
-server.listen(port);
+var host = process.env.NODE_ENV === 'production' ? undefined : '127.0.0.1';
+server.listen(port, host);
 server.on('error', onError);
 server.on('listening', onListening);
 
