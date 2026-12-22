@@ -15,17 +15,20 @@ const handleError = (err, req, res, next) => {
     console.log("err: res headers already exist. passing error to express");
     return next(err);
   }
-  let [ code, msg ] = err.message.split('__');
-  if (!msg) {
-    msg = code;
-  }
-  if (code.length === 3 && !isNaN(code)) {
-    code = parseInt(code);
-    res.status(code);
-  } else {
-    msg = "error: " + msg;
+  const [ code, msg = code ] = err.message.split('__');
+
+  // without a status code prefix, the error was not thrown on purpose: keep its details in the log
+  if (msg === code || !/^\d{3}$/.test(code)) {
+    console.log("(back)", err);
     res.status(500);
+    return res.json({
+        status: "fail",
+        message: "error: something went wrong on the server",
+        payload: null
+    });
   }
+
+  res.status(parseInt(code));
   console.log(code[0] === '4' ? "(front)" : "(back)", msg);
   res.json({
       status: "fail",
