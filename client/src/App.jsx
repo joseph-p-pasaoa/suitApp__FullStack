@@ -27,10 +27,6 @@ export default class App extends Component {
     // loggedUserUsername: '',
   }
 
-  shouldComponentUpdate(nextProps, nextState) {
-    return nextState.loggedUser !== this.state.loggedUser
-  }
-
   handleFormSubmit = (user, password) => {
     sessionStorage.setItem('Suit_App_KS', password);
     sessionStorage.setItem('Suit_App_UId', user.id);
