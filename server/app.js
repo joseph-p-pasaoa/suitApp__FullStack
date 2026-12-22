@@ -4,6 +4,7 @@ const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const cors = require('cors');
+const helmet = require('helmet');
 
 const usersRouter = require('./routes/users');
 const postsRouter = require('./routes/posts');
@@ -14,6 +15,10 @@ const eventsRouter = require('./routes/events');
 
 const app = express();
 
+app.use(helmet({
+  // the client runs on another local port and loads avatars and post photos from this server
+  crossOriginResourcePolicy: { policy: 'same-site' }
+}));
 app.use(logger('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
